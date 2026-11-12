@@ -14,6 +14,7 @@ export function createDb(sqlite: Database) {
       furigana TEXT,
       congregation TEXT,
       phone TEXT,
+      email_signature TEXT,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE TABLE IF NOT EXISTS spots (

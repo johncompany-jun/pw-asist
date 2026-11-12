@@ -11,6 +11,7 @@ export const users = sqliteTable('users', {
   furigana: text('furigana'),
   congregation: text('congregation'),
   phone: text('phone'),
+  emailSignature: text('email_signature'),
   createdAt: text('created_at').default(sql`CURRENT_TIMESTAMP`).notNull(),
 });
 

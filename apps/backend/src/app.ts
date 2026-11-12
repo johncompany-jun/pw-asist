@@ -1,10 +1,13 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import { eq } from 'drizzle-orm'
 import { authMiddleware } from './auth'
 import { AuthService } from './services/AuthService'
 import { RotationService, isLeadForSpot } from './services/RotationService'
 import { ScheduleService } from './services/ScheduleService'
 import { UserService } from './services/UserService'
+import { db } from './db'
+import { users } from './db/schema'
 import usersRouter from './routes/users'
 import spotsRouter from './routes/spots'
 import schedulesRouter from './routes/schedules'
@@ -35,6 +38,19 @@ export function createApp(corsOrigin?: string, resendApiKey?: string, resendFrom
   app.get('/api/me', authMiddleware, (c) => {
     const payload = c.get('jwtPayload') as any
     return c.json({ user: payload })
+  })
+
+  app.get('/api/me/signature', authMiddleware, async (c) => {
+    const payload = c.get('jwtPayload') as any
+    const user = await db.query.users.findFirst({ where: eq(users.id, payload.id) })
+    return c.json({ signature: user?.emailSignature ?? '' })
+  })
+
+  app.put('/api/me/signature', authMiddleware, async (c) => {
+    const payload = c.get('jwtPayload') as any
+    const { signature } = await c.req.json()
+    await db.update(users).set({ emailSignature: signature ?? null }).where(eq(users.id, payload.id))
+    return c.json({ success: true })
   })
 
   app.put('/api/me/password', authMiddleware, async (c) => {
@@ -80,8 +96,11 @@ export function createApp(corsOrigin?: string, resendApiKey?: string, resendFrom
         .map((u: any) => u.email)
     }
 
+    const sender = await db.query.users.findFirst({ where: eq(users.id, payload.id) })
+    const signature = sender?.emailSignature?.trim() || `送信者: ${payload.name}`
+
     const subject = `【SMPW FA】${rotation.date} [${rotation.spotName}] ローテーション`
-    const text = `${message ? message + '\n\n' : ''}---\n送信者: ${payload.name}\n※このメールは送信専用です。返信はできませんのでご了承ください。`
+    const text = `${message ? message + '\n\n' : ''}---\n${signature}\n※このメールは送信専用です。返信はできませんのでご了承ください。`
 
     let success = 0
     let failed = 0
