@@ -11,6 +11,9 @@ export function createDb(sqlite: Database) {
       password_hash TEXT NOT NULL,
       is_admin INTEGER NOT NULL DEFAULT 0,
       gender TEXT CHECK(gender IN ('male', 'female')),
+      furigana TEXT,
+      congregation TEXT,
+      phone TEXT,
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE TABLE IF NOT EXISTS spots (

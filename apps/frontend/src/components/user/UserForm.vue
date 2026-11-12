@@ -11,6 +11,9 @@ const DEFAULT_PASSWORD = 'SmpwFa10'
 
 const newEmail = ref('')
 const newName = ref('')
+const newFurigana = ref('')
+const newCongregation = ref('')
+const newPhone = ref('')
 const newGender = ref('')
 const newIsAdmin = ref(false)
 
@@ -25,11 +28,17 @@ async function createUser() {
         password: DEFAULT_PASSWORD,
         isAdmin: newIsAdmin.value,
         gender: newGender.value || null,
+        furigana: newFurigana.value || null,
+        congregation: newCongregation.value || null,
+        phone: newPhone.value || null,
       }),
     })
     if (!res.ok) throw new Error('ユーザーの作成に失敗しました')
     newEmail.value = ''
     newName.value = ''
+    newFurigana.value = ''
+    newCongregation.value = ''
+    newPhone.value = ''
     newGender.value = ''
     newIsAdmin.value = false
     emit('created')
@@ -65,6 +74,21 @@ async function createUser() {
         <option :value="Gender.MALE">兄弟</option>
         <option :value="Gender.FEMALE">姉妹</option>
       </select>
+      <input
+        v-model="newFurigana"
+        placeholder="ふりがな（任意）"
+        class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+      />
+      <input
+        v-model="newCongregation"
+        placeholder="会衆（任意）"
+        class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+      />
+      <input
+        v-model="newPhone"
+        placeholder="電話番号（任意）"
+        class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
+      />
       <div class="sm:col-span-3 flex items-center justify-between">
         <label class="flex items-center gap-2 text-sm text-zinc-400 cursor-pointer">
           <input v-model="newIsAdmin" type="checkbox" class="accent-violet-500" />

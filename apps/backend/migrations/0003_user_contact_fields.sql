@@ -1,0 +1,3 @@
+ALTER TABLE users ADD COLUMN furigana TEXT;
+ALTER TABLE users ADD COLUMN congregation TEXT;
+ALTER TABLE users ADD COLUMN phone TEXT;

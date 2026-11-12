@@ -30,9 +30,9 @@ app.post('/bulk', authMiddleware, adminMiddleware, async (c) => {
 })
 
 app.put('/:id', authMiddleware, adminMiddleware, async (c) => {
-  const { name, email, isAdmin } = await c.req.json()
+  const { name, email, isAdmin, furigana, congregation, phone } = await c.req.json()
   if (!name || !email) return c.json({ message: '名前とメールアドレスは必須です' }, 400)
-  await UserService.update(Number(c.req.param('id')), { name, email, isAdmin })
+  await UserService.update(Number(c.req.param('id')), { name, email, isAdmin, furigana, congregation, phone })
   return c.json({ success: true })
 })
 

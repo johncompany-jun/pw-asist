@@ -8,6 +8,9 @@ export const users = sqliteTable('users', {
   passwordHash: text('password_hash').notNull(),
   isAdmin: integer('is_admin', { mode: 'boolean' }).default(false).notNull(),
   gender: text('gender', { enum: ['male', 'female'] }),
+  furigana: text('furigana'),
+  congregation: text('congregation'),
+  phone: text('phone'),
   createdAt: text('created_at').default(sql`CURRENT_TIMESTAMP`).notNull(),
 });
 
