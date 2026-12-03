@@ -1,8 +1,10 @@
 import { ref } from 'vue'
 import { API, useApi } from './useApi'
+import { useAuth } from '../store/auth'
 
 export function useNotify(rotationId: () => number | undefined, selectedDate: () => string, userName: () => string) {
   const { authHeaders: auth } = useApi()
+  const { state: authState } = useAuth()
 
   const showModal = ref(false)
   const message = ref('')
@@ -19,7 +21,11 @@ export function useNotify(rotationId: () => number | undefined, selectedDate: ()
     selectedAdminIds.value = []
     try {
       const res = await fetch(`${API}/api/users/admins`, { headers: auth() })
-      if (res.ok) admins.value = await res.json()
+      if (res.ok) {
+        const list: { id: number; name: string }[] = await res.json()
+        const meId = authState.user?.id
+        admins.value = list.filter(a => a.id !== meId)
+      }
     } catch {}
     showModal.value = true
   }
