@@ -3,11 +3,11 @@ import { themes } from '../db/schema'
 import { eq, desc } from 'drizzle-orm'
 
 function getWeekStart(date: Date = new Date()): string {
-  const d = new Date(date)
-  const day = d.getDay()
+  const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000)
+  const day = jst.getUTCDay()
   const diff = day === 0 ? -6 : 1 - day
-  d.setDate(d.getDate() + diff)
-  return d.toISOString().slice(0, 10)
+  jst.setUTCDate(jst.getUTCDate() + diff)
+  return jst.toISOString().slice(0, 10)
 }
 
 export const ThemeService = {

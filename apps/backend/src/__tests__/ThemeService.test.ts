@@ -45,12 +45,12 @@ describe('ThemeService', () => {
   describe('findCurrent', () => {
     it('今週のテーマを返す', async () => {
       const ThemeService = await getService()
-      // ThemeService内部のgetWeekStart()と同じロジックで今週月曜を取得
-      const d = new Date()
-      const day = d.getDay()
+      // ThemeService内部のgetWeekStart()と同じロジックで今週月曜(JST)を取得
+      const jst = new Date(Date.now() + 9 * 60 * 60 * 1000)
+      const day = jst.getUTCDay()
       const diff = day === 0 ? -6 : 1 - day
-      d.setDate(d.getDate() + diff)
-      const thisWeek = d.toISOString().slice(0, 10)
+      jst.setUTCDate(jst.getUTCDate() + diff)
+      const thisWeek = jst.toISOString().slice(0, 10)
       await ThemeService.upsert({ weekStart: thisWeek, title: '今週のテーマ' })
       const current = await ThemeService.findCurrent()
       expect(current).not.toBeNull()
