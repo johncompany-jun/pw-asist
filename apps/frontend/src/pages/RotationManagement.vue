@@ -4,6 +4,7 @@ import { useAuth } from '../store/auth'
 import { API, useApi } from '../composables/useApi'
 import { useNotify } from '../composables/useNotify'
 import RotationGrid from '../components/rotation/RotationGrid.vue'
+import DateSelectBar from '../components/DateSelectBar.vue'
 
 const { state } = useAuth()
 const { authHeaders: auth } = useApi()
@@ -111,14 +112,7 @@ onMounted(init)
   <div class="flex flex-col gap-5">
 
     <!-- 日付選択 -->
-    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center gap-4">
-      <label class="text-sm text-zinc-400 shrink-0">日付</label>
-      <input
-        v-model="selectedDate"
-        type="date"
-        class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-violet-500 transition-colors scheme-dark"
-      />
-    </div>
+    <DateSelectBar v-model="selectedDate" />
 
     <!-- 一般ユーザー: スポット表示 -->
     <div v-if="!state.user?.isAdmin && selectedSpotId" class="flex items-center gap-2">

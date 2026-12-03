@@ -9,6 +9,7 @@ const { state } = useAuth()
 const { authHeaders: auth } = useApi()
 
 const activeTab = ref<'overview' | 'assign'>('overview')
+const selectedDate = ref(new Date().toISOString().slice(0, 10))
 const spots = ref<any[]>([])
 const users = ref<any[]>([])
 const schedules = ref<any[]>([])
@@ -56,7 +57,7 @@ onMounted(init)
       >配置調整</button>
     </div>
 
-    <ScheduleOverview v-if="activeTab === 'overview'" :spots="spots" :schedules="schedules" />
-    <ScheduleAssign v-else :spots="spots" :users="users" :schedules="schedules" @saved="fetchSchedules" />
+    <ScheduleOverview v-if="activeTab === 'overview'" v-model:selectedDate="selectedDate" :spots="spots" :schedules="schedules" />
+    <ScheduleAssign v-else v-model:selectedDate="selectedDate" :spots="spots" :users="users" :schedules="schedules" @saved="fetchSchedules" />
   </div>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { Gender } from '../../constants/gender'
 
 const props = defineProps<{
@@ -7,10 +7,18 @@ const props = defineProps<{
   schedules: any[]
 }>()
 
+const selectedDate = defineModel<string>('selectedDate', { required: true })
+
 const today = new Date()
-const calendarYear = ref(today.getFullYear())
-const calendarMonth = ref(today.getMonth() + 1)
-const selectedDate = ref(today.toISOString().slice(0, 10))
+const initial = new Date(selectedDate.value)
+const calendarYear = ref(initial.getFullYear())
+const calendarMonth = ref(initial.getMonth() + 1)
+
+watch(selectedDate, (d) => {
+  const dt = new Date(d)
+  calendarYear.value = dt.getFullYear()
+  calendarMonth.value = dt.getMonth() + 1
+})
 
 const calendarLabel = computed(() =>
   `${calendarYear.value}年 ${calendarMonth.value}月`
@@ -130,7 +138,26 @@ const offUsers = computed(() =>
             :key="spot.id"
             class="bg-zinc-800 border border-zinc-700 rounded-xl p-4 min-w-40"
           >
-            <div class="font-semibold text-white text-sm mb-1">{{ spot.name }}</div>
+            <div class="flex items-center gap-1.5 mb-1">
+              <template v-if="spot.address && /^https?:\/\//.test(spot.address)">
+                <a
+                  :href="spot.address"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-white text-sm hover:text-violet-300 transition-colors"
+                >{{ spot.name }}</a>
+                <a
+                  :href="spot.address"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-violet-400 hover:text-violet-300 transition-colors inline-flex"
+                  :title="'地図を開く'"
+                >
+                  <span class="material-icons text-[16px]">map</span>
+                </a>
+              </template>
+              <span v-else class="font-semibold text-white text-sm">{{ spot.name }}</span>
+            </div>
             <div class="flex gap-2 text-xs mb-3">
               <span class="text-blue-400">男{{ assigned.filter((u:any) => u.gender === Gender.MALE).length }}</span>
               <span class="text-pink-400">女{{ assigned.filter((u:any) => u.gender === Gender.FEMALE).length }}</span>

@@ -3,6 +3,7 @@ import { ref, watch } from 'vue'
 import { VueDraggable } from 'vue-draggable-plus'
 import { API, useApi } from '../../composables/useApi'
 import { Gender } from '../../constants/gender'
+import DateSelectBar from '../DateSelectBar.vue'
 
 interface KanbanUser {
   id: number
@@ -30,7 +31,7 @@ const emit = defineEmits<{ saved: [] }>()
 
 const { authHeaders: auth } = useApi()
 
-const assignDate = ref(new Date().toISOString().slice(0, 10))
+const assignDate = defineModel<string>('selectedDate', { required: true })
 const kanbanColumns = ref<KanbanColumn[]>([])
 const saving = ref(false)
 const vacationUserIds = ref<Set<number>>(new Set())
@@ -130,14 +131,7 @@ watch([() => props.schedules, () => props.spots, () => props.users], buildKanban
 <template>
   <div class="flex flex-col gap-4">
     <!-- 日付選択 + 保存 -->
-    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-4 flex items-center gap-4">
-      <label class="text-sm text-zinc-400 shrink-0">日付</label>
-      <input
-        v-model="assignDate"
-        type="date"
-        class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white focus:outline-none focus:border-violet-500 transition-colors scheme-dark"
-      />
-      <div class="flex-1" />
+    <DateSelectBar v-model="assignDate">
       <button
         @click="saveAll"
         :disabled="saving"
@@ -145,7 +139,7 @@ watch([() => props.schedules, () => props.spots, () => props.users], buildKanban
       >
         {{ saving ? '保存中...' : '保存' }}
       </button>
-    </div>
+    </DateSelectBar>
 
     <!-- Kanbanボード -->
     <div class="flex gap-3 items-start">
