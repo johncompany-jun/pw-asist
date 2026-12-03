@@ -36,7 +36,7 @@ async function createSpot() {
       />
       <input
         v-model="address"
-        placeholder="住所 / 場所"
+        placeholder="Google Maps URL / 住所"
         class="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 transition-colors"
       />
       <input

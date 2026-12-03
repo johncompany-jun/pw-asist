@@ -30,6 +30,6 @@ onMounted(fetchSpots)
 <template>
   <div class="flex flex-col gap-6">
     <SpotForm @created="fetchSpots" />
-    <SpotTable :spots="spots" :loading="loading" :error="error" @deleted="fetchSpots" />
+    <SpotTable :spots="spots" :loading="loading" :error="error" @deleted="fetchSpots" @updated="fetchSpots" />
   </div>
 </template>

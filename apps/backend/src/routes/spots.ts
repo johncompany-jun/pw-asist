@@ -13,6 +13,11 @@ app.post('/', authMiddleware, async (c) => {
   return c.json(await SpotService.create(body))
 })
 
+app.put('/:id', authMiddleware, adminMiddleware, async (c) => {
+  const body = await c.req.json()
+  return c.json(await SpotService.update(Number(c.req.param('id')), body))
+})
+
 app.delete('/:id', authMiddleware, adminMiddleware, async (c) => {
   await SpotService.delete(Number(c.req.param('id')))
   return c.json({ success: true })
