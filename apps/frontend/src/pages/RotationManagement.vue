@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { useAuth } from '../store/auth'
+import { selectedDate } from '../store/selectedDate'
 import { API, useApi } from '../composables/useApi'
 import { useNotify } from '../composables/useNotify'
 import RotationGrid from '../components/rotation/RotationGrid.vue'
@@ -8,9 +9,6 @@ import DateSelectBar from '../components/DateSelectBar.vue'
 
 const { state } = useAuth()
 const { authHeaders: auth } = useApi()
-
-const today = new Date().toISOString().slice(0, 10)
-const selectedDate = ref(today)
 const spots = ref<any[]>([])
 const myLeadSpots = ref<any[]>([])
 const spotLeads = ref<Record<number, { userId: number; userName: string }>>({})

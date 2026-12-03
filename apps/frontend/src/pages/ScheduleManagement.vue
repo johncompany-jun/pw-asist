@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useAuth } from '../store/auth'
+import { selectedDate } from '../store/selectedDate'
 import { API, useApi } from '../composables/useApi'
 import ScheduleOverview from '../components/schedule/ScheduleOverview.vue'
 import ScheduleAssign from '../components/schedule/ScheduleAssign.vue'
@@ -9,7 +10,6 @@ const { state } = useAuth()
 const { authHeaders: auth } = useApi()
 
 const activeTab = ref<'overview' | 'assign'>('overview')
-const selectedDate = ref(new Date().toISOString().slice(0, 10))
 const spots = ref<any[]>([])
 const users = ref<any[]>([])
 const schedules = ref<any[]>([])
